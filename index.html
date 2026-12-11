@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Loom Heliostat — G1092 Tapestry Solar Simulation</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231c1612' stroke='%23f59e0b' stroke-width='4'/%3E%3Ccircle cx='32' cy='20' r='8' fill='%23fde047'/%3E%3Cpath d='M16 42 L48 42' stroke='%23c89b3c' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <meta name="description" content="Track sun-mirror mounts across shuttle-weft heliostat arrays, dodge tangled warp threads, outsmart EMP locks, and keep moving tapestry collectors illuminated from dawn to dusk." />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <!-- Subtle ambient tapestry weave background layer -->
+    <div class="ambient-backdrop" aria-hidden="true"></div>
+
+    <!-- =========================================================
+         SCREEN 1: MAIN MENU
+         ========================================================= -->
+    <main id="screen-menu" class="screen screen--active" aria-labelledby="menu-title">
+      <div class="menu-container">
+        <header class="hero-card panel">
+          <div class="hero-badge-row">
+            <span class="badge badge--gold">G1092 • Simulation</span>
+            <span class="badge badge--indigo">Shuttle-Weft Heliostat</span>
+          </div>
+
+          <div class="hero-emblem" aria-hidden="true">
+            <svg viewBox="0 0 120 120" class="emblem-svg">
+              <defs>
+                <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fde047" stop-opacity="0.95" />
+                  <stop offset="60%" stop-color="#f59e0b" stop-opacity="0.4" />
+                  <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <circle cx="60" cy="30" r="24" fill="url(#sunGlow)" />
+              <circle cx="60" cy="30" r="9" fill="#fde047" />
+              <line x1="22" y1="66" x2="98" y2="66" stroke="#b48a4e" stroke-width="4" stroke-linecap="round" />
+              <path d="M60 39 L40 66 L60 96" stroke="#fbbf24" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.85" />
+              <path d="M60 39 L80 66 L60 96" stroke="#fbbf24" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.85" />
+              <rect x="33" y="60" width="14" height="12" rx="3" fill="#d97706" stroke="#fef3c7" stroke-width="1.5" />
+              <rect x="73" y="60" width="14" height="12" rx="3" fill="#d97706" stroke="#fef3c7" stroke-width="1.5" />
+              <circle cx="60" cy="98" r="8" fill="#6366f1" stroke="#fde68a" stroke-width="2" />
+            </svg>
+          </div>
+
+          <h1 id="menu-title" class="hero-title">Loom Heliostat</h1>
+          <p class="hero-subtitle">
+            Guide sunlit mirror shuttles across vaulted tapestry lofts. Keep moving dye-collectors illuminated from Dawn to Dusk while surviving EMP switch locks and tangled warp threads.
+          </p>
+
+          <div class="menu-progress-strip" id="menu-progress-strip" aria-live="polite">
+            <!-- Populated dynamically by UI controller -->
+          </div>
+
+          <nav class="menu-actions" aria-label="Main menu actions">
+            <button type="button" id="btn-play-continue" class="btn btn--primary btn--lg">
+              <span class="btn-icon" aria-hidden="true">☀</span>
+              <span id="btn-play-label">Begin Level 1</span>
+            </button>
+            <button type="button" id="btn-open-levels" class="btn btn--secondary btn--lg">
+              <span class="btn-icon" aria-hidden="true">⊞</span>
+              <span>Select Stage (3 Levels)</span>
+            </button>
+            <div class="menu-secondary-row">
+              <button type="button" id="btn-open-instructions" class="btn btn--ghost">
+                <span class="btn-icon" aria-hidden="true">?</span>
+                <span>How to Play</span>
+              </button>
+              <button type="button" id="btn-toggle-audio-menu" class="btn btn--ghost" aria-pressed="false">
+                <span class="btn-icon" aria-hidden="true">🔊</span>
+                <span class="audio-label">Sound: On</span>
+              </button>
+            </div>
+          </nav>
+        </header>
+
+        <aside class="menu-highlights" aria-label="Stage overview">
+          <div class="mini-feature panel">
+            <h3>1. Track &amp; Aim</h3>
+            <p>Slide mirror mounts along brass shuttle-weft rails and tilt angles as the sun sweeps overhead.</p>
+          </div>
+          <div class="mini-feature panel">
+            <h3>2. Outsmart EMP Locks</h3>
+            <p>Periodic EMP discharges lock your most recently used switch—pivot to alternate nodes or axes.</p>
+          </div>
+          <div class="mini-feature panel">
+            <h3>3. Dodge Warp Snarls</h3>
+            <p>Steer mounts clear of oscillating tangled warp threads that scatter sunlight and snag shuttles.</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- =========================================================
+         SCREEN 2: LEVEL SELECTION
+         ========================================================= -->
+    <section id="screen-levels" class="screen" aria-labelledby="levels-heading" hidden>
+      <div class="page-container">
+        <header class="page-header">
+          <button type="button" id="btn-levels-back" class="btn btn--ghost">
+            <span aria-hidden="true">←</span> Back to Menu
+          </button>
+          <div class="page-title-wrap">
+            <h2 id="levels-heading">Select Loft Stage</h2>
+            <p class="page-subtitle">Complete each solar shift to unlock the next tapestry loft.</p>
+          </div>
+          <button type="button" id="btn-reset-progress" class="btn btn--danger-outline btn--sm" title="Reset unlocked levels and scores">
+            Reset Progress
+          </button>
+        </header>
+
+        <div id="level-cards-grid" class="level-grid" role="list">
+          <!-- Dynamically populated cards for Levels 1, 2, 3 -->
+        </div>
+
+        <footer class="levels-footer panel">
+          <div class="campaign-summary" id="campaign-summary">
+            <!-- Populated dynamically -->
+          </div>
+        </footer>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 3: INSTRUCTIONS & HELP
+         ========================================================= -->
+    <section id="screen-instructions" class="screen" aria-labelledby="instructions-heading" hidden>
+      <div class="page-container page-container--narrow">
+        <header class="page-header">
+          <button type="button" id="btn-instructions-back" class="btn btn--ghost">
+            <span aria-hidden="true">←</span> Back
+          </button>
+          <div class="page-title-wrap">
+            <h2 id="instructions-heading">Weaver's Heliostat Manual</h2>
+            <p class="page-subtitle">Master the shuttle-weft arrays before stepping onto the loft floor.</p>
+          </div>
+          <button type="button" id="btn-instructions-play" class="btn btn--primary btn--sm">
+            Launch Current Stage
+          </button>
+        </header>
+
+        <div class="manual-grid">
+          <article class="panel manual-card">
+            <h3>☀ Solar Day &amp; Collectors</h3>
+            <p>
+              Each stage runs from <strong>06:00 Dawn</strong> to <strong>18:00 Dusk</strong>. Moving dye-collectors glide along the bottom loom bench. Keep reflected sunbeams aimed onto their glowing receiver domes so their <strong>Thermal Reserve</strong> stays above <code>0%</code>.
+            </p>
+          </article>
+
+          <article class="panel manual-card">
+            <h3>⇄ Shuttle-Weft &amp; Mirror Tilt</h3>
+            <p>
+              Select any heliostat node (<code>1</code>, <code>2</code>, <code>3</code>, or click it). Slide it along its horizontal weft rail (<code>A / D</code> or <code>← / →</code>) to stay in sunlit windows, and tilt its mirror (<code>W / S</code> or <code>↑ / ↓</code>) to steer the beam onto a collector.
+            </p>
+          </article>
+
+          <article class="panel manual-card">
+            <h3>⚡ EMP Switch Locks (Levels 2–3)</h3>
+            <p>
+              Periodically, loft induction coils emit an <strong>EMP Pulse</strong> that locks your <strong>most recently used switch</strong> for several seconds. Watch the cyan <em>EMP Target</em> ring and use another node or direction while the locked switch recovers!
+            </p>
+          </article>
+
+          <article class="panel manual-card">
+            <h3>🕸 Tangled Warp Threads (Levels 2–3)</h3>
+            <p>
+              Swaying warp snarls scatter any light beam passing through them and snag mirror mounts on contact, slowing movement and cutting output. Reposition mounts into clear corridors!
+            </p>
+          </article>
+        </div>
+
+        <section class="panel controls-reference">
+          <h3>Controls Quick Reference</h3>
+          <div class="controls-table">
+            <div class="control-item"><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> / <kbd>Tab</kbd><span>Select Heliostat Node</span></div>
+            <div class="control-item"><kbd>A</kbd> <kbd>D</kbd> / <kbd>←</kbd> <kbd>→</kbd><span>Slide Mount Left / Right</span></div>
+            <div class="control-item"><kbd>W</kbd> <kbd>S</kbd> / <kbd>↑</kbd> <kbd>↓</kbd><span>Tilt Mirror Left / Right</span></div>
+            <div class="control-item"><kbd>Mouse / Touch</kbd><span>Drag mount on rail, aim on canvas, or hold Loom Deck switches</span></div>
+            <div class="control-item"><kbd>Space</kbd> / <kbd>P</kbd> / <kbd>Esc</kbd><span>Pause / Resume Shift</span></div>
+            <div class="control-item"><kbd>R</kbd><span>Instant Restart Stage</span></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SCREEN 4: GAMEPLAY SCREEN
+         ========================================================= -->
+    <section id="screen-game" class="screen screen--game" aria-label="Gameplay arena" hidden>
+      <!-- Top HUD -->
+      <header class="hud-bar panel">
+        <div class="hud-group hud-group--stage">
+          <span class="hud-level-pill" id="hud-level-pill">Level 1</span>
+          <div class="hud-stage-meta">
+            <strong id="hud-level-name">Dawn Calibration</strong>
+            <span id="hud-objective-text" class="hud-subtext">Keep collector illuminated until Dusk</span>
+          </div>
+        </div>
+
+        <div class="hud-group hud-group--solar" aria-label="Daylight progress">
+          <div class="solar-clock-row">
+            <span class="solar-time" id="hud-solar-time">06:00</span>
+            <span class="solar-phase" id="hud-solar-phase">Dawn</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="hud-day-progressbar">
+            <div class="progress-fill progress-fill--solar" id="hud-day-fill"></div>
+          </div>
+        </div>
+
+        <div class="hud-group hud-group--metrics">
+          <div class="metric-chip" title="Cumulative collector illumination">
+            <span class="metric-label">Illumination</span>
+            <strong class="metric-value" id="hud-illumination">100%</strong>
+          </div>
+          <div class="metric-chip metric-chip--emp" id="hud-emp-chip" title="EMP Surge Countdown">
+            <span class="metric-label">EMP Coil</span>
+            <strong class="metric-value" id="hud-emp-timer">Offline</strong>
+          </div>
+        </div>
+
+        <div class="hud-group hud-group--actions">
+          <button type="button" id="btn-hud-help" class="btn btn--icon" title="Controls &amp; Tips" aria-label="How to play">?</button>
+          <button type="button" id="btn-hud-audio" class="btn btn--icon" title="Toggle Sound" aria-label="Toggle sound" aria-pressed="false">🔊</button>
+          <button type="button" id="btn-hud-restart" class="btn btn--icon" title="Restart Level (R)" aria-label="Restart level">↻</button>
+          <button type="button" id="btn-hud-pause" class="btn btn--secondary btn--sm" title="Pause (Esc / P)">Pause</button>
+        </div>
+      </header>
+
+      <!-- Collector Status Strip & Live Alert Banner -->
+      <div class="status-strip">
+        <div id="hud-collectors" class="collectors-strip" aria-live="polite">
+          <!-- Collector meters rendered dynamically -->
+        </div>
+        <div id="hud-live-banner" class="live-banner" role="status" aria-live="polite">
+          Aim reflected beams onto the moving collector!
+        </div>
+      </div>
+
+      <!-- Main 2D Canvas Stage -->
+      <div class="canvas-stage-wrap">
+        <canvas id="game-canvas" width="960" height="540" aria-label="Tapestry loft heliostat simulation canvas"></canvas>
+
+        <!-- Level 1 Onboarding Toast (dismissible) -->
+        <div id="tutorial-callout" class="tutorial-callout" hidden>
+          <div class="tutorial-callout-text" id="tutorial-callout-text"></div>
+          <button type="button" id="btn-dismiss-tutorial" class="btn btn--ghost btn--xs">Got it</button>
+        </div>
+      </div>
+
+      <!-- Bottom Tactile Brass Switch Control Deck -->
+      <footer class="control-deck panel" aria-label="Shuttle-weft heliostat switch board">
+        <div class="deck-header">
+          <span class="deck-title">Shuttle-Weft Switch Board</span>
+          <span class="deck-hint" id="deck-hint-text">Hold switches, drag mirrors on canvas, or use Keys [1-3] + [WASD / Arrows]</span>
+        </div>
+        <div id="switch-deck-grid" class="switch-deck-grid">
+          <!-- Dynamically built switch modules per heliostat node -->
+        </div>
+      </footer>
+    </section>
+
+    <!-- =========================================================
+         MODAL OVERLAYS: PAUSE, LEVEL COMPLETE, GAME OVER, VICTORY, IN-GAME HELP
+         ========================================================= -->
+    <div id="modal-backdrop" class="modal-backdrop" hidden>
+      <!-- Pause Modal -->
+      <div id="modal-pause" class="modal-card panel" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
+        <span class="badge badge--gold">Shift Paused</span>
+        <h2 id="pause-title">Loft Paused</h2>
+        <p class="modal-desc" id="pause-stage-info">Level 1 — Dawn Calibration</p>
+        <div class="modal-actions">
+          <button type="button" id="btn-resume" class="btn btn--primary btn--lg">Resume Shift</button>
+          <button type="button" id="btn-pause-restart" class="btn btn--secondary">Restart Level</button>
+          <button type="button" id="btn-pause-levels" class="btn btn--ghost">Level Select</button>
+          <button type="button" id="btn-pause-menu" class="btn btn--ghost">Main Menu</button>
+        </div>
+      </div>
+
+      <!-- Level Complete Modal -->
+      <div id="modal-complete" class="modal-card panel" role="dialog" aria-modal="true" aria-labelledby="complete-title" hidden>
+        <span class="badge badge--success">Dusk Reached</span>
+        <h2 id="complete-title">Stage Illuminated!</h2>
+        <div class="stars-display" id="complete-stars" aria-label="Star rating">★★★</div>
+        <p class="modal-desc" id="complete-summary">All dye-collectors stayed radiant until sundown.</p>
+
+        <div class="stats-grid" id="complete-stats">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div id="unlock-notice" class="unlock-notice" hidden>
+          <span aria-hidden="true">🔓</span>
+          <span id="unlock-notice-text">Next Stage Unlocked!</span>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-next-level" class="btn btn--primary btn--lg">Continue to Next Stage</button>
+          <button type="button" id="btn-complete-replay" class="btn btn--secondary">Replay Stage</button>
+          <button type="button" id="btn-complete-levels" class="btn btn--ghost">Level Select</button>
+          <button type="button" id="btn-complete-menu" class="btn btn--ghost">Main Menu</button>
+        </div>
+      </div>
+
+      <!-- Game Over Modal -->
+      <div id="modal-gameover" class="modal-card panel" role="dialog" aria-modal="true" aria-labelledby="gameover-title" hidden>
+        <span class="badge badge--danger">Collector Darkened</span>
+        <h2 id="gameover-title">Shift Interrupted</h2>
+        <p class="modal-desc" id="gameover-reason">A moving collector lost thermal reserve before dusk.</p>
+
+        <div class="stats-grid" id="gameover-stats">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-retry-level" class="btn btn--primary btn--lg">Try Again</button>
+          <button type="button" id="btn-gameover-levels" class="btn btn--secondary">Level Select</button>
+          <button type="button" id="btn-gameover-menu" class="btn btn--ghost">Main Menu</button>
+        </div>
+      </div>
+
+      <!-- Final Victory Modal -->
+      <div id="modal-victory" class="modal-card modal-card--victory panel" role="dialog" aria-modal="true" aria-labelledby="victory-title" hidden>
+        <span class="badge badge--gold">All 3 Stages Complete</span>
+        <h2 id="victory-title">Master of the Solar Loom</h2>
+        <div class="stars-display stars-display--grand" id="victory-total-stars">9 / 9 ★</div>
+        <p class="modal-desc">
+          You guided every shuttle-weft heliostat across dawn, high noon, and twilight—outmaneuvering EMP switch locks and tangled warp snarls to keep the tapestry lofts radiant all day.
+        </p>
+
+        <div class="stats-grid" id="victory-stats">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-victory-replay" class="btn btn--primary btn--lg">Replay Level 3</button>
+          <button type="button" id="btn-victory-levels" class="btn btn--secondary">Stage Select</button>
+          <button type="button" id="btn-victory-menu" class="btn btn--ghost">Main Menu</button>
+        </div>
+      </div>
+
+      <!-- Quick In-Game Help Modal -->
+      <div id="modal-help" class="modal-card panel" role="dialog" aria-modal="true" aria-labelledby="help-modal-title" hidden>
+        <span class="badge badge--indigo">Field Reference</span>
+        <h2 id="help-modal-title">Quick Controls</h2>
+        <ul class="quick-help-list">
+          <li><strong>Select Mount:</strong> Keys <code>1</code>, <code>2</code>, <code>3</code>, <code>Tab</code>, or tap a mirror/module.</li>
+          <li><strong>Slide Along Weft Rail:</strong> <code>A / D</code>, <code>← / →</code>, hold <code>◀ / ▶</code> buttons, or drag mount horizontally.</li>
+          <li><strong>Tilt Mirror Angle:</strong> <code>W / S</code>, <code>↑ / ↓</code>, hold <code>↺ / ↻</code> buttons, or drag vertically near mount.</li>
+          <li><strong>EMP Pulses:</strong> Lock your <em>most recently used switch</em> briefly. Switch to another node or axis!</li>
+          <li><strong>Tangled Warp Threads:</strong> Scatter beams and snag mounts—keep mirrors &amp; rays clear!</li>
+        </ul>
+        <div class="modal-actions">
+          <button type="button" id="btn-close-help" class="btn btn--primary">Back to Loft</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modular Vanilla ES6+ Scripts (classic deferred order works on both http:// and file://) -->
+  <script defer src="js/state.js"></script>
+  <script defer src="js/levels.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/engine.js"></script>
+  <script defer src="js/renderer.js"></script>
+  <script defer src="js/ui.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>

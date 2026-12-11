@@ -1,0 +1,335 @@
+/* ==========================================================================
+   Layout & Screen Architecture — Responsive across Desktop, Tablet, Mobile
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.app-shell {
+  position: relative;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.ambient-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% -10%, rgba(245, 158, 11, 0.18), transparent 55%),
+    radial-gradient(circle at 12% 85%, rgba(99, 102, 241, 0.12), transparent 45%),
+    radial-gradient(circle at 88% 82%, rgba(225, 29, 72, 0.10), transparent 45%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 224, 178, 0.015) 0px,
+      rgba(255, 224, 178, 0.015) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 224, 178, 0.015) 0px,
+      rgba(255, 224, 178, 0.015) 1px,
+      transparent 1px,
+      transparent 28px
+    ),
+    linear-gradient(180deg, #1b140f 0%, #120e0b 100%);
+}
+
+/* Screen Base & Smooth Entrance */
+.screen {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 100dvh;
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: screenFadeIn var(--transition-med) both;
+}
+
+@keyframes screenFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panel {
+  background: var(--surface-panel);
+  border: 1px solid var(--brass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
+  backdrop-filter: blur(10px);
+}
+
+/* Main Menu Layout */
+.menu-container {
+  width: min(980px, 100%);
+  display: grid;
+  gap: var(--space-5);
+}
+
+.hero-card {
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.menu-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.mini-feature {
+  padding: var(--space-4);
+}
+
+.mini-feature h3 {
+  margin: 0 0 var(--space-2);
+  font-size: 0.98rem;
+  color: var(--gold-bright);
+}
+
+.mini-feature p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+/* Sub-pages (Level Select & Instructions) */
+.page-container {
+  width: min(1040px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  margin: auto 0;
+}
+
+.page-container--narrow {
+  width: min(880px, 100%);
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.page-title-wrap {
+  flex: 1 1 260px;
+}
+
+.page-title-wrap h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  color: var(--text-primary);
+}
+
+.page-subtitle {
+  margin: var(--space-1) 0 0;
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+}
+
+.level-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.manual-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+/* Gameplay Screen Layout */
+.screen--game {
+  justify-content: flex-start;
+  padding: var(--space-3) var(--space-4);
+  gap: var(--space-2);
+  max-width: 1220px;
+  margin: 0 auto;
+}
+
+.hud-bar {
+  width: 100%;
+  padding: var(--space-2) var(--space-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  border-radius: var(--radius-md);
+}
+
+.status-strip {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.canvas-stage-wrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #100c09;
+  border: 1px solid var(--brass-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-panel);
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 58dvh;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.control-deck {
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.switch-deck-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: var(--space-3);
+}
+
+/* Modal Backdrop */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(10, 7, 5, 0.78);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+  animation: fadeBackdrop 180ms ease-out both;
+}
+
+@keyframes fadeBackdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-card {
+  width: min(480px, 100%);
+  padding: var(--space-6);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  animation: modalPop 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.modal-card--victory {
+  width: min(560px, 100%);
+  border-color: var(--brass-border-strong);
+  box-shadow: var(--shadow-panel), var(--shadow-glow-gold);
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 900px) {
+  .level-grid,
+  .menu-highlights {
+    grid-template-columns: 1fr;
+  }
+
+  .manual-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .screen {
+    padding: var(--space-3);
+  }
+
+  .screen--game {
+    padding: var(--space-2);
+    gap: var(--space-2);
+  }
+
+  .hud-bar {
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .control-deck {
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .switch-deck-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #game-canvas {
+    max-height: 44dvh;
+  }
+}
